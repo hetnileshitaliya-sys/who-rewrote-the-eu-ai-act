@@ -2,7 +2,7 @@
 
 Fills docs/template.html with data/positions_long.csv, data/coded_census.csv
 and data/summary.json. If data/agreement.csv exists (from 08_agreement.py),
-the page reports the second-coder agreement; otherwise it keeps the
+the page reports the hand-check agreement; otherwise it keeps the
 "not yet verified" banner.
 """
 import csv
@@ -33,17 +33,17 @@ if agreement.exists():
     per = {r["issue"]: r for r in csv.DictReader(open(agreement, encoding="utf-8"))}
     weakest = min((k for k in ISSUES if per.get(k, {}).get("kappa")), key=lambda k: float(per[k]["kappa"]))
     n_adj = sum(1 for r in csv.DictReader(open("data/adjudication.csv", encoding="utf-8")) if r["second_coder"])
-    banner = (f'<div class="banner">Checked: the author, as second coder, independently coded a random 10% of '
+    banner = (f'<div class="banner">Checked: the author hand-coded a random 10% of '
               f'submissions ({n_sheet}) and agreed with the AI-assisted first pass on {a["agreement_pct"]}% of '
               f'{a["coded"]} issue codes{kappa}. Every disagreement was then ruled on by the author.</div>')
     verify = (f"<li>First-pass coding was AI-assisted. The author independently coded a random 10% of submissions "
-              f"({n_sheet}) as second coder: agreement {a['agreement_pct']}%{kappa}. The author then ruled on all "
+              f"({n_sheet}) and compared them with the first pass: agreement {a['agreement_pct']}%{kappa}. The author then ruled on all "
               f"{n_adj} disagreements (data/adjudication.csv); the first pass is kept unchanged. The least reliable "
               f"issue is {summary['names'][weakest]} (kappa {per[weakest]['kappa']}), so read it with more caution.</li>")
 else:
-    banner = ('<div class="banner">Draft for review. Coding is not yet verified by a second coder. '
+    banner = ('<div class="banner">Draft for review. Coding is not yet hand-checked by the author. '
               'Not for circulation.</div>')
-    verify = (f"<li>First-pass coding was AI-assisted. A human second coder is independently coding a random "
+    verify = (f"<li>First-pass coding was AI-assisted. The author is hand-coding a random "
               f"10% of submissions ({n_sheet}, drawn by script with a fixed seed); agreement will be "
               f"reported here.</li>")
 

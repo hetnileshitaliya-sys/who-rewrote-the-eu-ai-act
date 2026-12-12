@@ -11,7 +11,7 @@ Whose demands did the final Digital Omnibus on AI match: industry, public-intere
 - **Source:** European Commission, Have Your Say portal, feedback on COM(2025)836 (21 Nov 2025 to 13 Mar 2026). 274 submissions.
 - **Census:** every submission, with repeat filings by one organisation reduced to the latest: 270 unique submissions (`09_census.py`). Individual citizens are included as a group, shown only as "Citizen 01", "Citizen 02"..., and their portal ids appear in no published file.
 - **Coding:** framework coding on eight issues against fixed categories in [`codebook.md`](codebook.md). Each position is tracked through the Commission proposal, Parliament's report, the Council's general approach and the final law.
-- **Reliability:** a blind second coder codes a random 10% (27 submissions, seed 2026, `10_verification_sheet.py`); `08_agreement.py` reports agreement and Cohen's kappa.
+- **Reliability:** the author hand-codes a random 10% (27 submissions, seed 2026, `10_verification_sheet.py`); `08_agreement.py` reports agreement and Cohen's kappa.
 
 ## How to reproduce
 
@@ -22,8 +22,8 @@ pip install -r requirements.txt
 python 01_collect.py             # list of all submissions -> data/submissions.csv (local)
 python 09_census.py              # unique submissions -> data/census_public.csv; PDFs and texts -> pdfs/, texts/ (local)
 python 06_analyse.py             # score positions against the final law -> data/coded_census.csv, data/positions_long.csv, data/summary.json
-python 10_verification_sheet.py  # draw the blind second-coder sample -> data/verification_sheet.csv
-python 08_agreement.py           # second-coder agreement, once the verification sheet is filled in
+python 10_verification_sheet.py  # draw the random 10% hand-check sample -> data/verification_sheet.csv
+python 08_agreement.py           # hand-check agreement, once the verification sheet is filled in
 python 07_build_page.py          # tracker page -> docs/index.html
 ```
 
@@ -43,14 +43,14 @@ The earlier 80-submission pilot (`02_sample.py` to `05_coding_sheet.py`) is kept
 - The Council's position on moving machinery out of Annex I Section A comes from reporting on the negotiations.
 
 ## How this was built
-This is an AI-assisted pilot. Claude (Anthropic) wrote the scripts and produced the first-pass coding: issue passages were located by keyword search, each was coded with a supporting quote, and every blank cell was re-checked with a broader search. I directed the project, ran the pipeline, coded the 27-submission reliability sample as second coder, and ruled on every disagreement. The first pass is kept unchanged so any correction is visible.
+This is an AI-assisted pilot. Claude (Anthropic) wrote the scripts and produced the first-pass coding: issue passages were located by keyword search, each was coded with a supporting quote, and every blank cell was re-checked with a broader search. I directed the project, ran the pipeline, hand-coded the 27-submission reliability sample myself, and ruled on every disagreement. The first pass is kept unchanged so any correction is visible.
 
 ## Data reuse
 Submissions are published by the European Commission. This repository publishes metadata and coding, not full submission texts.
 
 ## Status (30 October 2026)
 - 270 unique submissions coded on eight issues; 154 take at least one position (475 positions).
-- **Verification:** the author independently coded a random 10% (27 submissions) as second coder: 92% agreement, Cohen's kappa 0.85 (`data/agreement.csv`). The author ruled on all 17 disagreements, plus one consistency fix (`data/adjudication.csv`); the AI first pass is kept unchanged. Least reliable issue: AI Office powers (kappa 0.31).
+- **Verification:** the author hand-coded a random 10% (27 submissions) and compared them with the AI first pass: 92% agreement, Cohen's kappa 0.85 (`data/agreement.csv`). The author ruled on all 17 disagreements, plus one consistency fix (`data/adjudication.csv`); the AI first pass is kept unchanged. Least reliable issue: AI Office powers (kappa 0.31).
 
 ## Findings
 - Share of positions matched by the final law (partly won counts as half): industry 57% (341 positions), public-interest and independent groups 42% (97), public authorities 46% (14), citizens 71% (7, indicative only).
